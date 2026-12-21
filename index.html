@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zelus Scripts — FiveM NUI with live theme &amp; SFX demos</title>
+  <meta name="description" content="Official Zelus Scripts showcase. Try Zelus Billing and Zelus Scoreboard live in your browser — switchable themes, procedural SFX, and zero-bloat FiveM NUI." />
+  <meta name="theme-color" content="#07090d" />
+  <link rel="icon" href="favicon.ico" sizes="32x32" />
+  <link rel="icon" href="assets/brand/zelus-scripts-avatar.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/brand/zelus-scripts-avatar.png" />
+  <meta property="og:title" content="Zelus Scripts" />
+  <meta property="og:description" content="Clean UI. Zero Bloat. Live FiveM NUI demos for Zelus Billing and Zelus Scoreboard." />
+  <meta property="og:image" content="https://zelus-scripts.github.io/assets/brand/zelus-scripts-banner.png" />
+  <meta property="og:url" content="https://zelus-scripts.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="assets/css/site.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" id="top">
+        <img src="assets/brand/zelus-scripts-avatar.png" width="40" height="40" alt="Zelus Scripts logo" />
+        <span>Zelus Scripts</span>
+      </a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">☰</button>
+      <nav id="site-nav">
+        <ul class="nav-links" data-nav-links>
+          <li><a href="#scripts">Scripts</a></li>
+          <li><a href="#demos">Live Demos</a></li>
+          <li><a href="https://discord.gg/t4nxtuydHY" target="_blank" rel="noopener noreferrer">Discord</a></li>
+          <li><a class="nav-cta" href="https://github.com/zelus-scripts" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="kicker">FiveM studio · Los Santos ready</div>
+          <h1>Clean UI.<br /><span>Zero Bloat.</span></h1>
+          <p class="lede">Zelus Scripts builds sharp, offline-first NUI for QBox, QBCore, and ESX. Preview the real interfaces below — switch themes, click through invoices, and hear the billing SFX in your browser.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#demos">Open live demos</a>
+            <a class="btn btn-ghost" href="#scripts">Browse scripts</a>
+          </div>
+        </div>
+        <figure class="hero-banner">
+          <img src="assets/brand/zelus-scripts-banner.png" width="1600" height="900" alt="Zelus Scripts banner: Clean UI. Zero Bloat." />
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="scripts">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Catalog</div>
+            <h2>Scripts built for live servers</h2>
+          </div>
+          <p>Two releases today: a flagship billing suite and a free community scoreboard. Every card links to a working browser demo of the production NUI.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card flagship" id="billing">
+            <div class="card-top">
+              <div>
+                <div class="eyebrow">Flagship · Paid</div>
+                <h3>Zelus Billing</h3>
+              </div>
+            </div>
+            <p>Invoices, fines, society ledgers, and staff commission in one NUI. Four complete visual themes, each with its own procedural Web Audio profile.</p>
+            <div class="price-row">
+              <span class="pill">€17.99 Escrow</span>
+              <span class="pill">€44.99 Full Source</span>
+            </div>
+            <div class="badges">
+              <span class="badge">0.00 ms Idle</span>
+              <span class="badge">QBox / QBCore / ESX</span>
+              <span class="badge">4 Switchable Themes</span>
+              <span class="badge">4 Per-Theme SFX</span>
+              <span class="badge">100% Offline NUI</span>
+            </div>
+            <ul class="features">
+              <li>My Bills with filters, search, and Pay All</li>
+              <li>Send Invoice with state tax and society / staff commission split</li>
+              <li>Society Ledger with 7-day revenue chart and void / cancel</li>
+              <li>1-click job templates and nearby-citizen targeting</li>
+              <li>Server exports for other resources</li>
+              <li>Anti-exploit hardened amounts, tax, and payouts</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="#demos" data-open-demo="billing">Try Live Demo</a>
+              <a class="btn btn-ghost btn-disabled" href="#tebex-billing" id="tebex-billing" aria-disabled="true">Buy on Tebex (Coming Soon)</a>
+              <a class="btn btn-ghost" href="https://discord.gg/t4nxtuydHY" target="_blank" rel="noopener noreferrer">Join Discord</a>
+            </div>
+            <div class="video-slot" data-video-slot hidden></div>
+          </article>
+
+          <article class="card" id="scoreboard">
+            <div class="card-top">
+              <div>
+                <div class="eyebrow">Community · Free</div>
+                <h3>Zelus Scoreboard</h3>
+              </div>
+            </div>
+            <p>A live player board with duty counts, heist readiness, ping, and Discord copy. Four themes, including a Festive layout with falling snow.</p>
+            <div class="price-row">
+              <span class="pill">FREE (MIT)</span>
+            </div>
+            <div class="badges">
+              <span class="badge">0.00 ms Idle</span>
+              <span class="badge">QBox / QBCore / ESX / Standalone</span>
+              <span class="badge">4 Themes (incl. Festive Snow)</span>
+            </div>
+            <ul class="features">
+              <li>Sidebar, Bento, Compact, and Festive layouts</li>
+              <li>Search by name, ID, or job</li>
+              <li>Service duty pills and heist status</li>
+              <li>Accent color dots and Discord invite copy</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-primary" href="#demos" data-open-demo="scoreboard">Try Live Demo</a>
+              <a class="btn btn-ghost" href="https://github.com/zelus-scripts/zelus_scoreboard" target="_blank" rel="noopener noreferrer">Download Free on GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demos">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Interactive</div>
+            <h2>Live Demos</h2>
+          </div>
+          <p>These frames load the production NUI with mock Los Santos RP data. No FiveM client required.</p>
+        </div>
+
+        <div class="demo-shell">
+          <div class="demo-toolbar">
+            <div class="demo-switch" role="tablist" aria-label="Choose a live demo">
+              <button type="button" role="tab" data-demo-switch="billing" aria-selected="true">Zelus Billing (Paid — €17.99 Escrow / €44.99 Full Source)</button>
+              <button type="button" role="tab" data-demo-switch="scoreboard" aria-selected="false">Zelus Scoreboard (Free — MIT)</button>
+            </div>
+            <div class="demo-actions">
+              <a class="btn btn-primary" data-demo-fullscreen href="demos/billing/index.html?dev=1" target="_blank" rel="noopener noreferrer">Open Fullscreen Demo</a>
+            </div>
+          </div>
+          <p class="callout" data-demo-hint>Click any theme pill &amp; turn sound ON to hear all 4 custom per-theme procedural SFX profiles live in your browser.</p>
+          <div class="demo-stage" data-demo-stage>
+            <iframe
+              data-demo-frame
+              title="Zelus live NUI demo"
+              src="demos/billing/index.html?dev=1"
+              loading="eager"
+              allow="autoplay"
+            ></iframe>
+            <button class="demo-overlay" type="button" data-demo-overlay>Click to interact with the live demo</button>
+          </div>
+          <div class="demo-meta">
+            <span data-demo-label>Zelus Billing — Paid · €17.99 Escrow / €44.99 Full Source</span>
+            <span>Theme pills live inside the NUI. Fullscreen opens the same preview with <code>?dev=1</code>.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="studio">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Studio notes</div>
+            <h2>Built to stay quiet on the server</h2>
+          </div>
+        </div>
+        <div class="studio">
+          <article>
+            <h3>Offline NUI</h3>
+            <p>Fonts, CSS, and scripts ship with the resource. The browser demos use the same local files — no CDN required.</p>
+          </article>
+          <article>
+            <h3>Idle at 0.00 ms</h3>
+            <p>Both resources are designed to sit idle until a player opens the interface. The showcase lists that target as a product badge, not a live telemetry feed.</p>
+          </article>
+          <article>
+            <h3>Framework coverage</h3>
+            <p>Billing targets QBox, QBCore, and ESX. Scoreboard adds Standalone so community servers can drop it in without a framework tax.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <span>© Zelus Scripts · Clean UI. Zero Bloat.</span>
+      <span>
+        <a href="https://discord.gg/t4nxtuydHY" target="_blank" rel="noopener noreferrer">Discord</a>
+        ·
+        <a href="https://github.com/zelus-scripts" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
