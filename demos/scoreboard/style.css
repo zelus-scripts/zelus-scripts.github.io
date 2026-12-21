@@ -669,3 +669,34 @@ body.dev-preview {
   z-index: 99;
 }
 #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ================= ACCENT THEMING: BENTO + COMPACT (follows accent dots) ================= */
+#bento { border-color: var(--accent-border); box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8), inset 0 1px 0 var(--accent-border); }
+#bento .hd { border-bottom-color: var(--accent-soft); }
+#bento h1 em { color: var(--accent); }
+#bento .kpis b { color: var(--accent); }
+#bento .sw button.on { background: var(--accent); color: #0b0f17; }
+#bento .card h3 { color: var(--accent); }
+#bento .duty div { border-color: var(--accent-border); box-shadow: inset 0 1px 0 var(--accent-soft); }
+#bento .p .id { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-border); }
+#bento .p .av { background: var(--accent); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.25); }
+#bento .p .you { background: var(--accent); color: #0b0f17; }
+#bento .p.is-you { background: var(--accent-soft); border-color: var(--accent-border); }
+#bento .cta { background: linear-gradient(90deg, var(--accent-soft), rgba(88, 101, 242, 0.14)); border-color: var(--accent-border); }
+#bento .cta b { color: var(--accent); }
+#bento .cta button { background: var(--accent); color: #0b0f17; }
+
+#compact { border-color: var(--accent-border); box-shadow: 0 0 36px var(--accent-soft), 0 24px 60px rgba(0, 0, 0, 0.7), inset 0 1px 0 var(--accent-border); }
+#compact h1 em { color: var(--accent); }
+#compact .live { color: var(--accent); }
+#compact .tabs .tab.on { background: var(--accent); color: #0b0f17; }
+#compact .leds i { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+#compact .p .id { color: var(--accent); background: var(--accent-soft); border-color: var(--accent-border); }
+#compact .p .av { background: var(--accent); }
+#compact .p .you { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+#compact .p.is-you { background: var(--accent-soft); border-color: var(--accent-border); }
+#compact .sw button.on { background: var(--accent); color: #0b0f17; }
+
+/* Festive keeps its standard Christmas palette: no accent dots */
+#christmas .dots { display: none !important; }
+
