@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zelus Scoreboard</title>
+  <link rel="icon" href="../../assets/brand/zelus-scripts-avatar.png" type="image/png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app" class="t-christmas" aria-hidden="true">
+    <div id="snow" aria-hidden="true"></div>
+
+    <!-- THEME 1: TACTICAL GLASS SIDEBAR -->
+    <section class="ui" id="sidebar" aria-label="Scoreboard Sidebar">
+      <div class="sub" data-bind="subtitle">LOS SANTOS ROLEPLAY</div>
+      <h1 data-bind="brand">ZELUS <em>RP</em></h1>
+
+      <div class="strip">
+        <div><b data-bind="onlineStrip">0<small>/48</small></b><span data-loc="online">Online</span></div>
+        <div><b data-bind="uptime">00h 00m</b><span data-loc="uptime">Uptime</span></div>
+        <div><b data-bind="selfId">#00</b><span data-loc="your_id">Your ID</span></div>
+        <div><b class="g" data-bind="selfPing">0 ms</b><span data-loc="ping">Ping</span></div>
+      </div>
+
+      <div class="sec" data-loc="services_on_duty">Services On Duty</div>
+      <div class="pills" data-duty="pills"></div>
+
+      <div class="sec" data-loc="robbery_status">Robbery Status</div>
+      <div class="hs" data-heist="list"></div>
+
+      <div class="sec" data-loc="players">Players</div>
+      <input class="search" type="text" placeholder="Search by name, ID or job..." data-search />
+      <div class="plist" data-pl="all"></div>
+
+      <div class="foot">
+        <div class="row" data-switch-wrap>
+          <div class="sw" data-sw></div>
+          <div class="dots" data-dots></div>
+        </div>
+        <button type="button" class="dc" data-copy-discord data-bind="discordInvite">discord.gg/t4nxtuydHY</button>
+      </div>
+    </section>
+
+    <!-- THEME 2: FLOATING CENTER BENTO -->
+    <section class="ui" id="bento" aria-label="Scoreboard Bento">
+      <div class="hd">
+        <div>
+          <div class="sub" data-bind="subtitle">LOS SANTOS ROLEPLAY</div>
+          <h1 data-bind="brand">ZELUS <em>RP</em></h1>
+        </div>
+        <div class="kpis">
+          <div><b data-bind="onlineFull">0 / 48</b><span data-loc="online">Online</span></div>
+          <div><b data-bind="uptime">00h 00m</b><span data-loc="uptime">Uptime</span></div>
+          <div><b data-bind="selfId">#00</b><span data-loc="your_id">Your ID</span></div>
+          <div><b class="g" data-bind="selfPing">0 ms</b><span data-loc="ping">Ping</span></div>
+        </div>
+        <div class="sw" data-sw data-switch-wrap></div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <div class="card">
+            <h3 data-loc="services_on_duty">Services On Duty</h3>
+            <div class="duty" data-duty="grid"></div>
+          </div>
+          <div class="card mt14">
+            <h3 data-loc="heist_readiness">Heist Readiness</h3>
+            <div class="heist" data-heist="list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row between mb8">
+            <h3 class="m0" data-loc="players_online">Players Online</h3>
+            <div class="dots" data-dots data-switch-wrap></div>
+          </div>
+          <input class="search" type="text" placeholder="Search by name, ID or job..." data-search />
+          <div class="plist" data-pl="all"></div>
+        </div>
+      </div>
+
+      <div class="cta">
+        <span><span data-bind="discordCta">Events, gifts &amp; support on</span> <b data-bind="discordInvite">discord.gg/t4nxtuydHY</b></span>
+        <button type="button" data-copy-discord data-loc="copy_discord">Copy Discord Link</button>
+      </div>
+    </section>
+
+    <!-- THEME 3: COMPACT TOP-RIGHT CYBER HUD -->
+    <section class="ui" id="compact" aria-label="Scoreboard Compact">
+      <div class="top">
+        <h1 data-bind="brand">ZELUS <em>RP</em></h1>
+        <span class="live"><span data-bind="onlineFull">0 / 48</span> <span data-loc="online">online</span></span>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab on" data-tab="overview" data-loc="tab_overview">Overview</button>
+        <button type="button" class="tab" data-tab="players" data-loc="tab_players">Players</button>
+        <button type="button" class="tab" data-tab="heists" data-loc="tab_heists">Heists</button>
+      </div>
+
+      <div class="tab-pane on" data-pane="overview">
+        <div class="mini3">
+          <div><b data-bind="uptime">00h 00m</b><span data-loc="uptime">Uptime</span></div>
+          <div><b data-bind="selfId">#00</b><span data-loc="your_id">Your ID</span></div>
+          <div><b class="g" data-bind="selfPing">0 ms</b><span data-loc="ping">Ping</span></div>
+        </div>
+        <div class="lbl" data-loc="services_on_duty">On Duty</div>
+        <div class="leds" data-duty="leds"></div>
+        <div class="lbl" data-loc="tab_heists">Heists</div>
+        <div class="leds" data-heist="leds"></div>
+        <div class="lbl" data-loc="players">Players</div>
+        <div class="plist" data-pl="4"></div>
+      </div>
+
+      <div class="tab-pane" data-pane="players">
+        <input class="search" type="text" placeholder="Search by name, ID or job..." data-search />
+        <div class="plist compact-full" data-pl="all"></div>
+      </div>
+
+      <div class="tab-pane" data-pane="heists">
+        <div class="lbl" data-loc="heist_readiness">Heist Readiness</div>
+        <div class="heist" data-heist="list"></div>
+        <div class="lbl" data-loc="services_on_duty">Services On Duty</div>
+        <div class="leds" data-duty="ledsAll"></div>
+      </div>
+
+      <div class="foot">
+        <div class="row" data-switch-wrap>
+          <div class="sw" data-sw></div>
+          <div class="dots" data-dots></div>
+        </div>
+        <button type="button" class="dc" data-copy-discord data-loc="copy_discord_short">Copy Discord</button>
+      </div>
+    </section>
+
+    <!-- THEME 4: CHRISTMAS WINTER EDITION -->
+    <section class="ui" id="christmas" aria-label="Scoreboard Christmas Edition">
+      <img class="trim" src="assets/snow-trim.png" alt="" />
+      <img class="trim r" src="assets/snow-trim.png" alt="" />
+      <img class="hat2" src="assets/santa-hat.png" alt="" />
+
+      <div class="hd">
+        <div>
+          <div class="sub"><span data-bind="subtitle">LOS SANTOS ROLEPLAY</span> &middot; <span data-loc="winter_subtitle">MERRY CHRISTMAS</span></div>
+          <h1><span data-bind="brand">ZELUS <em>RP</em></span><span class="wbadge">&#10052; <span data-loc="winter_badge">CHRISTMAS EDITION</span></span></h1>
+        </div>
+        <div class="kpis">
+          <div><b data-bind="onlineFull">0 / 48</b><span data-loc="online">Online</span></div>
+          <div><b data-bind="uptime">00h 00m</b><span data-loc="uptime">Uptime</span></div>
+          <div><b data-bind="selfId">#00</b><span data-loc="your_id">Your ID</span></div>
+          <div><b class="g" data-bind="selfPing">0 ms</b><span data-loc="ping">Ping</span></div>
+        </div>
+        <div class="sw" data-sw data-switch-wrap></div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <div class="card">
+            <h3 data-loc="services_on_duty">Services On Duty</h3>
+            <div class="duty" data-duty="grid"></div>
+          </div>
+          <div class="card mt14">
+            <h3 data-loc="heist_readiness">Heist Readiness</h3>
+            <div class="heist" data-heist="list"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="row between mb8">
+            <h3 class="m0" data-loc="players_online">Players Online</h3>
+            <div class="dots" data-dots data-switch-wrap></div>
+          </div>
+          <input class="search" type="text" placeholder="Search by name, ID or job..." data-search />
+          <div class="plist" data-pl="all"></div>
+        </div>
+      </div>
+
+      <div class="cta">
+        <span><span data-bind="discordCta">Events, gifts &amp; support on</span> <b data-bind="discordInvite">discord.gg/t4nxtuydHY</b></span>
+        <button type="button" data-copy-discord data-loc="copy_discord">Copy Discord Link</button>
+      </div>
+    </section>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
