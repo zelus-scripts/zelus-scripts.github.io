@@ -9,6 +9,13 @@
       label: "Zelus Billing — Paid · €17.99 Escrow / €44.99 Full Source",
       hint: "Click any theme pill & turn sound ON to hear all 4 custom per-theme procedural SFX profiles live in your browser.",
     },
+    redtag: {
+      src: "demos/redtag/",
+      fullscreen: "demos/redtag/",
+      label: "Zelus RED TAG Core — Paid · €24.99 Escrow / €74.97 Full Source",
+      hint: "Diagnose a fault, apply a red tag, and switch to Maintenance to repair the equipment. Choose the equipment and role in the demo controls.",
+      note: "Theme pills live inside the NUI. Fullscreen opens the same preview.",
+    },
     scoreboard: {
       src: "demos/scoreboard/index.html?dev=1",
       fullscreen: "demos/scoreboard/index.html?dev=1",
@@ -24,6 +31,8 @@
   const overlay = document.querySelector("[data-demo-overlay]");
   const labelEl = document.querySelector("[data-demo-label]");
   const hintEl = document.querySelector("[data-demo-hint]");
+  const noteEl = document.querySelector("[data-demo-note]");
+  const defaultNote = noteEl ? noteEl.innerHTML : "";
   const fullscreenLink = document.querySelector("[data-demo-fullscreen]");
   const switchButtons = document.querySelectorAll("[data-demo-switch]");
   const videoSlot = document.querySelector("[data-video-slot]");
@@ -61,6 +70,10 @@
     }
     if (labelEl) labelEl.textContent = demo.label;
     if (hintEl) hintEl.textContent = demo.hint;
+    if (noteEl) {
+      if (demo.note) noteEl.textContent = demo.note;
+      else noteEl.innerHTML = defaultNote;
+    }
     if (fullscreenLink) fullscreenLink.setAttribute("href", demo.fullscreen);
     if (overlay) overlay.hidden = false;
     fitDemo();

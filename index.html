@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Zelus Scripts — FiveM NUI with live theme &amp; SFX demos</title>
-  <meta name="description" content="Official Zelus Scripts showcase. Try Zelus Billing and Zelus Scoreboard live in your browser — switchable themes, procedural SFX, and zero-bloat FiveM NUI." />
+  <meta name="description" content="Official Zelus Scripts showcase. Try Zelus Billing, Zelus RED TAG Core, and Zelus Scoreboard live in your browser — switchable themes, procedural SFX, and zero-bloat FiveM NUI." />
   <meta name="theme-color" content="#07090d" />
   <link rel="icon" href="favicon.ico" sizes="32x32" />
   <link rel="icon" href="assets/brand/zelus-scripts-avatar.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/brand/zelus-scripts-avatar.png" />
   <meta property="og:title" content="Zelus Scripts" />
-  <meta property="og:description" content="Clean UI. Zero Bloat. Live FiveM NUI demos for Zelus Billing and Zelus Scoreboard." />
+  <meta property="og:description" content="Clean UI. Zero Bloat. Live FiveM NUI demos for Zelus Billing, Zelus RED TAG Core, and Zelus Scoreboard." />
   <meta property="og:image" content="https://zelus-scripts.github.io/assets/brand/zelus-scripts-banner.png" />
   <meta property="og:url" content="https://zelus-scripts.github.io/" />
   <meta property="og:type" content="website" />
@@ -111,8 +111,8 @@
             </div>
             <p>Equipment wears out, breaks down, and gets a physical red OUT OF SERVICE tag. Mechanics diagnose the fault, and maintenance technicians repair it before the equipment goes back into service.</p>
             <div class="price-row">
-              <span class="pill">€24.99 Escrow</span>
-              <span class="pill">€74.97 Full Source</span>
+              <a class="pill" href="https://zelus-scripts.tebex.store/package/7930788" target="_blank" rel="noopener">€24.99 Escrow</a>
+              <a class="pill" href="https://zelus-scripts.tebex.store/package/7930792" target="_blank" rel="noopener">€74.97 Full Source</a>
             </div>
             <div class="badges">
               <span class="badge">0.00 ms Idle</span>
@@ -131,10 +131,7 @@
             </ul>
             <div class="card-actions">
               <a class="btn btn-primary" href="demos/redtag/" id="redtag-demo">Try Live Demo</a>
-              <!-- RED TAG buy button: replace TEBEX_RED_TAG_URL and remove the template wrapper to show it. -->
-              <template id="tebex-redtag-template">
-                <a class="btn btn-primary" href="TEBEX_RED_TAG_URL" id="tebex-redtag" target="_blank" rel="noopener">Buy on Tebex — from €24.99</a>
-              </template>
+              <a class="btn btn-primary" href="https://zelus-scripts.tebex.store/package/7930788" id="tebex-redtag" target="_blank" rel="noopener">Buy on Tebex — from €24.99</a>
               <a class="btn btn-ghost" href="https://youtu.be/nJP3k3Md4NM" target="_blank" rel="noopener noreferrer">Watch Showcase</a>
               <a class="btn btn-ghost" href="https://discord.gg/t4nxtuydHY" target="_blank" rel="noopener noreferrer">Join Discord</a>
             </div>
@@ -185,6 +182,7 @@
           <div class="demo-toolbar">
             <div class="demo-switch" role="tablist" aria-label="Choose a live demo">
               <button type="button" role="tab" data-demo-switch="billing" aria-selected="true">Zelus Billing (Paid — €17.99 Escrow / €44.99 Full Source)</button>
+              <button type="button" role="tab" data-demo-switch="redtag" aria-selected="false">Zelus RED TAG Core (Paid — €24.99 Escrow / €74.97 Full Source)</button>
               <button type="button" role="tab" data-demo-switch="scoreboard" aria-selected="false">Zelus Scoreboard (Free — MIT)</button>
             </div>
             <div class="demo-actions">
@@ -204,7 +202,7 @@
           </div>
           <div class="demo-meta">
             <span data-demo-label>Zelus Billing — Paid · €17.99 Escrow / €44.99 Full Source</span>
-            <span>Theme pills live inside the NUI. Fullscreen opens the same preview with <code>?dev=1</code>.</span>
+            <span data-demo-note>Theme pills live inside the NUI. Fullscreen opens the same preview with <code>?dev=1</code>.</span>
           </div>
         </div>
       </div>

@@ -513,3 +513,11 @@ h1, h2, h3 { font-family: "Chakra Petch", sans-serif; letter-spacing: 0.01em; }
   .demo-switch { width: 100%; flex-direction: column; }
   .demo-switch button { width: 100%; }
 }
+
+#demos .demo-switch { flex-wrap: wrap; }
+
+#redtag a.pill { color: var(--lime); text-decoration: none; }
+#redtag a.pill:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
