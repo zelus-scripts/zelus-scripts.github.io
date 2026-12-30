@@ -1,0 +1,525 @@
+/* Zelus RED TAG — Interactive Web Demo Layer (v2 Split 16:9 Layout) */
+body.web-demo {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #090d14;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+body.web-demo .preview-backdrop {
+  display: none !important;
+}
+
+body.web-demo #devbar {
+  display: none !important;
+}
+
+/* ==================== Top Demo Control Bar ==================== */
+.demo-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 8px 18px;
+  background: rgba(9, 13, 20, 0.94);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  backdrop-filter: blur(12px);
+  color: #e5e7eb;
+}
+
+.demo-bar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.demo-back {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  transition: background 0.15s ease;
+}
+
+.demo-back:hover { background: rgba(255, 255, 255, 0.15); }
+
+.demo-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.40);
+}
+
+.demo-bar-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.demo-ctrl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+.demo-ctrl select {
+  background: #141b27;
+  color: #f3f4f6;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-family: 'Inter', system-ui, sans-serif;
+  max-width: 215px;
+}
+
+.demo-btn {
+  background: #161f2e;
+  color: #e5e7eb;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.demo-btn:hover { background: #223047; border-color: rgba(255, 255, 255, 0.30); }
+.demo-btn.is-on { background: rgba(245, 158, 11, 0.22); border-color: rgba(245, 158, 11, 0.55); color: #fde68a; }
+.demo-btn-accent { background: rgba(239, 68, 68, 0.22); border-color: rgba(239, 68, 68, 0.48); color: #fecaca; }
+.demo-btn-accent:hover { background: rgba(239, 68, 68, 0.35); }
+
+/* ==================== 16:9 Gameplay Video Stage ==================== */
+.demo-stage {
+  overflow: hidden;
+  background: #0d131f;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.35s ease;
+}
+
+.demo-bg-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  opacity: 1;
+}
+
+.demo-bg-video.hidden { display: none; }
+
+.demo-stage-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(7, 10, 15, 0.18) 0%, rgba(7, 10, 15, 0) 24%, rgba(7, 10, 15, 0) 78%, rgba(7, 10, 15, 0.28) 100%);
+}
+
+/* ==================== Guide / Scene Card ==================== */
+.demo-scene-card {
+  box-sizing: border-box;
+  z-index: 60;
+  pointer-events: auto;
+  padding: 15px 18px;
+  border-radius: 10px;
+  background: #101722;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-top: 3px solid #ef4444;
+  color: #ffffff;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.50);
+  transition: border-color 0.25s ease;
+}
+
+.demo-stage[data-step="operational"] ~ .demo-scene-card { border-top-color: #22c55e; }
+.demo-stage[data-step="repair"] ~ .demo-scene-card,
+.demo-stage[data-step="tempfix"] ~ .demo-scene-card { border-top-color: #f59e0b; }
+
+.demo-scene-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: #cbd5e1;
+  text-transform: uppercase;
+}
+
+.demo-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.85);
+}
+
+.demo-stage[data-step="operational"] ~ .demo-scene-card .demo-live-dot { background: #22c55e; box-shadow: 0 0 10px rgba(34, 197, 94, 0.85); }
+.demo-stage[data-step="repair"] ~ .demo-scene-card .demo-live-dot,
+.demo-stage[data-step="tempfix"] ~ .demo-scene-card .demo-live-dot { background: #f59e0b; box-shadow: 0 0 10px rgba(245, 158, 11, 0.85); }
+
+.demo-scene-title {
+  margin-top: 6px;
+  font-family: 'Chakra Petch', 'Inter', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.demo-scene-desc {
+  margin-top: 5px;
+  font-size: 13.5px;
+  line-height: 1.48;
+  color: #e2e8f0;
+}
+
+.demo-scene-meta {
+  margin-top: 9px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+}
+
+.demo-scene-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.demo-scene-actions[hidden], .demo-scene-actions [hidden] { display: none !important; }
+
+.demo-next-role {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #fbbf24;
+  border-radius: 7px;
+  background: #fbbf24;
+  color: #17130a;
+  font: 700 13.5px 'Inter', system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.demo-next-role:hover { background: #fcd34d; }
+
+/* ==================== NUI Panel & Toasts Base ==================== */
+body.web-demo #app {
+  background: transparent;
+  z-index: 30;
+  box-sizing: border-box;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+body.web-demo #progress,
+body.web-demo #toasts {
+  z-index: 98;
+}
+
+body.web-demo #toasts .toast {
+  box-sizing: border-box;
+  width: 100%;
+  background: #111824;
+  color: #f8fafc;
+  border-color: #465366;
+  border-left-color: var(--st);
+}
+
+html[data-theme='minimal'] body.web-demo #toasts .toast {
+  background: #ffffff;
+  color: #17202b;
+}
+
+/* ==================== DESKTOP TRUE SPLIT LAYOUT (>= 1040px) ==================== */
+@media (min-width: 1040px) {
+  body.web-demo.demo-side {
+    --bar-h: var(--demo-bar-h, 48px);
+    --gap: 20px;
+    --left-w: clamp(440px, 44vw, 760px);
+    --stage-h: calc(var(--left-w) * 9 / 16);
+  }
+
+  /* Left column: dedicated 16:9 gameplay clip */
+  body.web-demo.demo-side .demo-stage {
+    position: fixed;
+    left: 20px;
+    top: calc(var(--bar-h) + 18px);
+    width: var(--left-w);
+    height: var(--stage-h);
+    border-radius: 12px;
+    z-index: 40;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58);
+  }
+
+  /* Left column below the 16:9 clip: guide card */
+  body.web-demo.demo-side .demo-scene-card {
+    position: fixed;
+    left: 20px;
+    top: calc(var(--bar-h) + 18px + var(--stage-h) + 14px);
+    width: var(--left-w);
+    max-width: var(--left-w);
+  }
+
+  /* Right column: real NUI panel scaled cleanly to fit right half */
+  body.web-demo.demo-side #app {
+    position: fixed;
+    top: calc(var(--bar-h) + 14px);
+    left: calc(20px + var(--left-w) + var(--gap));
+    right: 20px;
+    bottom: 14px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  body.web-demo.demo-side #sheet {
+    width: 100%;
+    max-width: 980px;
+    max-height: calc(100vh - var(--bar-h) - 28px);
+    overflow-y: auto;
+  }
+
+  body.web-demo.demo-side #sheet .body {
+    grid-template-columns: 256px minmax(0, 1fr);
+  }
+  body.web-demo.demo-side #sheet .tag-side {
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  body.web-demo.demo-side #sheet .tag-side > * {
+    max-width: 100%;
+    transform: scale(0.92);
+    transform-origin: center center;
+  }
+
+  body.web-demo.demo-side #sheet .tag-side {
+    padding: 16px 12px;
+  }
+
+  body.web-demo.demo-side #sheet .detail {
+    padding: 18px 20px;
+  }
+
+  body.web-demo.demo-side #assetName {
+    font-size: clamp(20px, 1.75vw, 27px);
+    line-height: 1.1;
+  }
+
+  /* Floating toasts anchored in the open left-column area below the guide card — zero overlap with clip, guide card, or NUI panel */
+  body.web-demo.demo-side #toasts {
+    position: fixed;
+    top: auto;
+    bottom: 16px;
+    left: 20px;
+    right: auto;
+    transform: none;
+    width: var(--left-w);
+    max-width: var(--left-w);
+    align-items: stretch;
+    pointer-events: none;
+  }
+
+  /* Spotlight gameplay clip when Diagnose / Tag / Repair / TempFix animation is running! */
+  body.web-demo.demo-side.demo-working #app {
+    opacity: 0.16;
+    transform: translateX(18px) scale(0.985);
+    pointer-events: none;
+  }
+
+  body.web-demo.demo-side.demo-working .demo-stage {
+    border-color: rgba(245, 158, 11, 0.85);
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.40), 0 24px 64px rgba(0, 0, 0, 0.78);
+    transform: scale(1.03);
+    z-index: 75;
+  }
+
+  /* Centered view option on desktop */
+  body.web-demo:not(.demo-side) .demo-stage {
+    position: fixed;
+    inset: 0;
+    border: none;
+    border-radius: 0;
+    z-index: 1;
+  }
+
+  body.web-demo:not(.demo-side) .demo-stage-vignette {
+    background: rgba(7, 10, 15, 0.56);
+  }
+
+  body.web-demo:not(.demo-side) #app {
+    position: fixed;
+    inset: 0;
+    padding: calc(var(--demo-bar-h, 48px) + 14px) 20px 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  body.web-demo:not(.demo-side) #sheet {
+    max-height: calc(100vh - var(--demo-bar-h, 48px) - 205px);
+    overflow-y: auto;
+  }
+
+  body.web-demo:not(.demo-side) .demo-scene-card {
+    position: fixed;
+    left: 24px;
+    bottom: 18px;
+    width: min(460px, 44vw);
+  }
+
+  body.web-demo:not(.demo-side) #toasts {
+    position: fixed;
+    top: auto;
+    bottom: 18px;
+    right: 24px;
+    left: auto;
+    transform: none;
+    width: min(460px, 44vw);
+    max-width: none;
+    pointer-events: none;
+  }
+
+  body.web-demo:not(.demo-side).demo-working #app {
+    opacity: 0.10;
+    pointer-events: none;
+  }
+
+  body.web-demo:not(.demo-side).demo-working .demo-stage-vignette {
+    background: rgba(7, 10, 15, 0.10);
+  }
+}
+
+/* ==================== MOBILE & TABLET LAYOUT (<= 1039px) ==================== */
+@media (max-width: 1039px) {
+  body.web-demo {
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 32px;
+  }
+
+  /* Compact top controls; hide Side View toggle on mobile */
+  .demo-bar {
+    order: 1;
+    position: sticky;
+    top: 0;
+    padding: 8px 10px;
+    gap: 6px 8px;
+  }
+
+  .demo-bar-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .demo-ctrl {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    font-size: 10.5px;
+  }
+
+  .demo-ctrl select {
+    width: 100%;
+    max-width: none;
+    padding: 5px 6px;
+    font-size: 11.5px;
+  }
+
+  #dmLayoutBtn {
+    display: none !important;
+  }
+
+  .demo-btn {
+    padding: 6px 8px;
+    font-size: 11px;
+    text-align: center;
+  }
+
+  /* Full 16:9 video clip block right above guide card */
+  .demo-stage {
+    order: 2;
+    flex: 0 0 auto;
+    position: relative;
+    width: calc(100% - 20px);
+    height: calc((100vw - 20px) * 9 / 16);
+    aspect-ratio: 16 / 9;
+    margin: 10px 10px 0;
+    border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  .demo-scene-card {
+    order: 3;
+    position: relative;
+    margin: 10px 10px 0;
+    padding: 13px 14px;
+  }
+
+  body.web-demo #app {
+    order: 4;
+    position: relative;
+    inset: auto;
+    padding: 10px 10px 24px;
+    min-height: auto;
+    display: block;
+  }
+
+  body.web-demo.demo-working #app {
+    opacity: 0.22;
+  }
+
+  body.web-demo #sheet {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+  }
+
+  body.web-demo #sheet .body {
+    grid-template-columns: 1fr !important;
+  }
+
+  body.web-demo .tag-side {
+    padding: 14px !important;
+    overflow: hidden !important;
+    height: auto !important;
+    display: flex !important;
+    justify-content: center !important;
+  }
+  body.web-demo .tag-side > * {
+    position: relative !important;
+    transform: none !important;
+    margin: 0 auto !important;
+    max-width: 220px !important;
+  }
+
+  /* Floating fixed toasts on mobile so they NEVER push the layout around */
+  body.web-demo #toasts {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 12px !important;
+    left: 10px !important;
+    right: 10px !important;
+    transform: none !important;
+    width: auto !important;
+    max-width: none !important;
+    z-index: 99 !important;
+    pointer-events: none !important;
+  }
+}

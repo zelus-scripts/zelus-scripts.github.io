@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="industrial">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zelus RED TAG — Interactive Demo</title>
+  <link rel="icon" href="../../assets/brand/zelus-scripts-avatar.png" type="image/png" />
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+
+  <!-- Interactive demo background video stage (lazy-loaded muted looping clips) -->
+  <div class="demo-stage" id="demoStage" aria-hidden="true">
+    <video id="demoBgVideo" class="demo-bg-video hidden" muted loop playsinline preload="auto"></video>
+    <div class="demo-stage-vignette"></div>
+  </div>
+
+    <div class="demo-scene-card" id="demoSceneCard">
+      <div class="demo-scene-kicker"><span class="demo-live-dot"></span><span id="demoSceneAsset">HYDRAULIC LIFT #01</span></div>
+      <div class="demo-scene-title" id="demoSceneTitle">Latent Fault Active</div>
+      <div class="demo-scene-desc" id="demoSceneDesc">Operate the equipment to see the fault symptom, then diagnose and apply a red tag.</div>
+      <div class="demo-scene-meta" id="demoSceneMeta">STEP 1 · OPERATE &amp; DIAGNOSE</div>
+      <div class="demo-scene-actions" id="dmSceneActions" hidden>
+        <button type="button" class="demo-next-role" id="dmNextRole" hidden>Switch to Maintenance →</button>
+        <button type="button" class="demo-btn" id="dmReopenPanel" hidden>Open panel</button>
+      </div>
+    </div>
+
+  <!-- Interactive Demo Control Bar -->
+  <nav class="demo-bar" id="demoBar" aria-label="Demo controls">
+    <div class="demo-bar-brand">
+      <a href="../../index.html#demos" class="demo-back" title="Back to Zelus Scripts">&larr; Zelus</a>
+      <span class="demo-badge">LIVE DEMO</span>
+    </div>
+    <div class="demo-bar-controls">
+      <label class="demo-ctrl"><span>Equipment</span>
+        <select id="dmAsset">
+          <option value="workshop_lift_01">Hydraulic Lift #01</option>
+          <option value="building_elevator_01">Building Elevator #01</option>
+        </select>
+      </label>
+      <label class="demo-ctrl"><span>Fault</span>
+        <select id="dmFault"></select>
+      </label>
+      <label class="demo-ctrl"><span>Role</span>
+        <select id="dmRole">
+          <option value="mechanic">Marcus Vance (Mechanic)</option>
+          <option value="maintenance">David Kowalski (Maintenance)</option>
+          <option value="staff">Elena Brooks (Staff)</option>
+        </select>
+      </label>
+      <button type="button" class="demo-btn" id="dmCondBtn" title="Toggle worn / healthy condition">Condition: 25%</button>
+      <button type="button" class="demo-btn" id="dmTempBtn" title="Simulate no maintenance technician online to unlock Temporary Fix">Temp Fix: Off</button>
+      <button type="button" class="demo-btn" id="dmLayoutBtn" title="Toggle side-by-side or centered panel">Side View</button>
+      <button type="button" class="demo-btn demo-btn-accent" id="dmResetBtn">Reset Loop</button>
+    </div>
+  </nav>
+
+  <!-- Browser-only backdrop (?preview=1). Never visible in FiveM. -->
+  <div class="preview-backdrop" aria-hidden="true">
+    <svg viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" class="scene">
+      <defs>
+        <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b3038"/><stop offset="1" stop-color="#171a1f"/></linearGradient>
+        <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23262b"/><stop offset="1" stop-color="#0e1013"/></linearGradient>
+      </defs>
+      <rect width="1920" height="1080" fill="url(#wall)"/>
+      <g opacity=".18" stroke="#9aa4b2" stroke-width="2"><path d="M0 120H1920M0 260H1920M0 400H1920"/></g>
+      <rect y="690" width="1920" height="390" fill="url(#floor)"/>
+      <g stroke="#facc15" stroke-width="8" opacity=".55"><path d="M120 960H760"/></g>
+      <!-- two-post lift -->
+      <g fill="#3a404a" stroke="#596170" stroke-width="3">
+        <rect x="250" y="330" width="46" height="560" rx="6"/><rect x="590" y="330" width="46" height="560" rx="6"/>
+        <rect x="250" y="320" width="386" height="34" rx="6"/>
+        <rect x="170" y="560" width="190" height="24" rx="8"/><rect x="520" y="560" width="190" height="24" rx="8"/>
+        <rect x="236" y="880" width="74" height="22" rx="6"/><rect x="576" y="880" width="74" height="22" rx="6"/>
+      </g>
+      <circle cx="273" cy="420" r="11" fill="#1f242b" stroke="#596170" stroke-width="3"/>
+      <rect x="620" y="400" width="12" height="70" rx="3" fill="#cbd5e1" opacity=".65"/>
+    </svg>
+    <div class="preview-vignette"></div>
+  </div>
+
+  <!-- World-anchored plate that floats next to the physical tag -->
+  <div id="plate" class="plate" data-status="OUT_OF_SERVICE">
+    <div class="plate-chip">
+      <span class="plate-dot"></span>
+      <span class="plate-serial mono"></span>
+      <span class="plate-status"></span>
+    </div>
+    <div class="plate-sub"><span class="plate-label"></span></div>
+    <div class="plate-hint"><span class="plate-hint-text"></span></div>
+    <span class="plate-stem"></span>
+  </div>
+
+  <!-- Main inspection sheet -->
+  <div id="app" class="app hidden">
+    <section id="sheet" class="sheet" role="dialog" aria-label="Zelus RED TAG">
+      <header class="bar">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 24 24"><use href="#i-tag"/></svg>
+          <span class="brand-zelus" data-t="brand">ZELUS</span><span class="brand-slash">/</span><span class="brand-product" data-t="product">RED TAG</span>
+        </div>
+        <div class="bar-right">
+          <div class="theme-switch" id="themeSwitch" role="group" aria-label="Theme"></div>
+          <button class="icon-btn" id="soundBtn" title="Sound"><svg viewBox="0 0 24 24"><use href="#i-sound"/></svg></button>
+          <button class="icon-btn" id="closeBtn" title="Close"><svg viewBox="0 0 24 24"><use href="#i-x"/></svg></button>
+        </div>
+      </header>
+
+      <div class="body">
+        <aside class="tag-side">
+          <div class="tag-rig" id="tagRig">
+            <svg class="tag-string" viewBox="0 0 120 70" aria-hidden="true"><path d="M60 68 C60 40 20 40 20 8 M60 68 C60 40 100 40 100 8" /></svg>
+            <div class="tag" id="tag" data-status="OUT_OF_SERVICE">
+              <div class="tag-hole"><span></span></div>
+              <div class="tag-band"><span class="tag-band-text mono" id="tagBandText"></span></div>
+              <div class="tag-main">
+                <div class="tag-eyebrow"><span data-t="brand">ZELUS</span> <b data-t="product">RED TAG</b></div>
+                <div class="tag-status" id="tagStatus"></div>
+                <div class="tag-serial mono" id="tagSerial">RT-0000</div>
+                <div class="tag-barcode" id="tagBarcode"></div>
+                <div class="tag-asset" id="tagAsset"></div>
+                <div class="tag-loc" id="tagLoc"></div>
+                <div class="tag-warn" id="tagWarn"></div>
+              </div>
+              <div class="tag-seal"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="tag-flash"></div>
+            </div>
+            <div class="stamp" id="stamp" aria-hidden="true"><span id="stampText"></span></div>
+          </div>
+        </aside>
+
+        <main class="detail">
+          <div class="asset-head">
+            <div>
+              <div class="eyebrow" data-t="inspect_title">Equipment</div>
+              <h1 id="assetName">Hydraulic Lift</h1>
+              <div class="asset-loc" id="assetLoc"></div>
+              <div class="condition hidden" id="conditionBox">
+                <div class="condition-top">
+                  <span class="label" data-t="condition">Condition</span>
+                  <b class="condition-pct mono" id="conditionPct">100%</b>
+                </div>
+                <div class="condition-track"><i id="conditionFill"></i></div>
+                <div class="condition-meta">
+                  <span class="condition-warn hidden" id="conditionWarn" data-t="service_recommended">Service recommended</span>
+                  <span class="condition-svc" id="conditionSvc"></span>
+                </div>
+              </div>
+            </div>
+            <div class="status-pill" id="statusPill" data-status="OUT_OF_SERVICE"><i></i><span></span></div>
+          </div>
+
+          <ol class="stepper" id="stepper">
+            <li data-step="0"><span class="step-dot"></span><b data-t="step_diagnose">Diagnosis</b><em data-t="step_hint_diagnose"></em></li>
+            <li data-step="1"><span class="step-dot"></span><b data-t="step_tagged">Tagged</b><em data-t="step_hint_tagged"></em></li>
+            <li data-step="2"><span class="step-dot"></span><b data-t="step_repair">Repair</b><em data-t="step_hint_repair"></em></li>
+            <li data-step="3"><span class="step-dot"></span><b data-t="step_reopened">Reopened</b><em data-t="step_hint_reopened"></em></li>
+          </ol>
+
+          <div class="info-grid" id="infoGrid"></div>
+
+          <div class="fault" id="faultBox">
+            <div class="label" data-t="issue">Reported fault</div>
+            <p id="faultText"></p>
+          </div>
+
+          <div class="note hidden" id="noteBox"><svg viewBox="0 0 24 24"><use href="#i-info"/></svg><span></span></div>
+
+          <div class="actions" id="actions">
+            <button class="btn btn-primary hidden" id="btnDiagnose" data-act="diagnose"><svg viewBox="0 0 24 24"><use href="#i-wrench"/></svg><span data-t="diagnose">Diagnose Equipment</span></button>
+            <button class="btn btn-primary" id="btnTagOpen" data-act="tag-open"><svg viewBox="0 0 24 24"><use href="#i-tag"/></svg><span data-t="apply_tag">Apply Red Tag</span></button>
+            <button class="btn btn-primary" id="btnAccept" data-act="accept"><svg viewBox="0 0 24 24"><use href="#i-hand"/></svg><span data-t="accept">Accept Job</span></button>
+            <button class="btn btn-primary" id="btnRepair" data-act="repair"><svg viewBox="0 0 24 24"><use href="#i-wrench"/></svg><span data-t="start_repair">Start Repair</span><small id="repairSecs"></small></button>
+            <button class="btn btn-warn hidden" id="btnTempFix" data-act="tempfix"><svg viewBox="0 0 24 24"><use href="#i-wrench"/></svg><span data-t="temp_fix">Temporary Fix</span><small id="tempFixSecs"></small></button>
+            <button class="btn btn-ghost" id="btnOperate" data-act="operate"><svg viewBox="0 0 24 24"><use href="#i-lift"/></svg><span data-t="operate">Operate Lift</span><svg class="lock" viewBox="0 0 24 24"><use href="#i-lock"/></svg></button>
+          </div>
+
+          <form class="subform hidden" id="tagForm" autocomplete="off">
+            <div class="label" data-t="presets">Fault</div>
+            <div class="chips" id="presetChips"></div>
+            <p class="symptom" id="tagSymptom"></p>
+            <div class="form-row">
+              <span class="spacer"></span>
+              <button type="button" class="btn btn-ghost" data-act="form-cancel"><span data-t="cancel">Cancel</span></button>
+              <button type="submit" class="btn btn-primary" id="btnTagConfirm"><svg viewBox="0 0 24 24"><use href="#i-tag"/></svg><span data-t="confirm_tag">Apply Tag</span></button>
+            </div>
+          </form>
+
+          <div class="lift-demo hidden" id="liftDemo"><div class="lift-track"><i id="liftBar"></i></div><span id="liftMsg"></span></div>
+
+          <div class="history">
+            <div class="label" data-t="history">Case history</div>
+            <ul id="historyList"></ul>
+          </div>
+        </main>
+      </div>
+    </section>
+  </div>
+
+  <!-- Hands-on progress -->
+  <div id="progress" class="progress hidden" data-kind="repair">
+    <div class="progress-ring">
+      <svg viewBox="0 0 64 64"><circle class="ring-bg" cx="32" cy="32" r="27"/><circle class="ring-fg" id="ringFg" cx="32" cy="32" r="27"/></svg>
+      <svg class="progress-icon" viewBox="0 0 24 24"><use id="progressIcon" href="#i-wrench"/></svg>
+    </div>
+    <div class="progress-text">
+      <div class="progress-serial mono" id="progressSerial"></div>
+      <div class="progress-label" id="progressLabel"></div>
+      <div class="progress-bar"><i id="progressBar"></i></div>
+      <div class="progress-hint" id="progressHint"></div>
+    </div>
+    <div class="progress-pct mono" id="progressPct">0%</div>
+  </div>
+
+  <div id="toasts" class="toasts"></div>
+
+  <!-- Dev toolbar (browser preview only) -->
+  <div id="devbar" class="devbar hidden"></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12 2.5 4.5 6v6.5c0 4.6 3.1 7.9 7.5 9 4.4-1.1 7.5-4.4 7.5-9V6L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 8v5M12 16.2v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3.5 17.2a1.8 1.8 0 0 0 2.6 2.6l5.8-5.8a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.2-.4-.4-2.2 2.9-2.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1V4a1.5 1.5 0 0 1 3 0v5m0-3.5a1.5 1.5 0 0 1 3 0V12m0-3a1.5 1.5 0 0 1 3 0v5a6 6 0 0 1-6 6h-1.4a6 6 0 0 1-4.6-2.2L4 14.5a1.5 1.5 0 0 1 2.3-1.9L7 13.3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-lift" viewBox="0 0 24 24"><path d="M6 20V5m12 15V5M4 8h16M3 14h6m6 0h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Zm11 .5a3.5 3.5 0 0 1 0 4m2.5-6.5a7 7 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4Zm11 1 5 3m0-3-5 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19L12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10v4.5M12 17.4v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5.5M12 7.6v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3.5h12v17l-2.2-1.5-1.9 1.5-1.9-1.5-1.9 1.5L8.2 19 6 20.5v-17Zm3 4.5h6M9 11.5h6M9 15h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <script src="sfx.js"></script>
+  <script src="preview-locale.js"></script>
+  <script src="app.js"></script>
+  <script src="demo-mock.js"></script>
+</body>
+</html>
